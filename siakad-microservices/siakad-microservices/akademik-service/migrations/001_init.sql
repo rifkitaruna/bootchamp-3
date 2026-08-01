@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS mahasiswa (
+    nim VARCHAR(8) PRIMARY KEY,
+    nama VARCHAR(100) NOT NULL,
+    jurusan VARCHAR(100) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'Aktif'
+);
+
+CREATE TABLE IF NOT EXISTS nilai (
+    id SERIAL PRIMARY KEY,
+    nim VARCHAR(8) NOT NULL REFERENCES mahasiswa(nim) ON DELETE CASCADE,
+    mata_kuliah VARCHAR(100) NOT NULL,
+    sks INT NOT NULL,
+    mutu NUMERIC(3,2) NOT NULL
+);
